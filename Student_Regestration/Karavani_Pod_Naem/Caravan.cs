@@ -49,5 +49,29 @@ namespace Karavani_Pod_Naem
                 return false;
             }
         }
+
+        //4 stupka
+        public bool Reserve()
+        //proverka dali karavanata e svobodna
+        //i ako e, rezervira se i se promenq stoinostta na IsAvailable na false
+        {
+            if (IsAvailable == true)
+            {
+                IsAvailable = false;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public void Release()
+        //osvobojdava karavanata
+        //i promenq stoinostta na IsAvailable na true
+        {
+            IsAvailable = true;
+        }
+
     }
 }
