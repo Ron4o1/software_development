@@ -1,13 +1,22 @@
-﻿namespace Karavani_Pod_Naem
+﻿using System.Collections.Generic;
+namespace Karavani_Pod_Naem
 {
     internal class Program
     {
         //1 stupka
         static void Main(string[] args)
         {
+
             Caravan caravan1 = new Caravan(1, "Family", 2, 5, true); //purvata karavana
             Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true); //vtorata karavana
-            
+            Caravan caravan3 = new Caravan(3, "Adventure", 2, 6, true);
+
+            //5 stupka
+            List<Caravan> caravans = new List<Caravan>();
+            caravans.Add(caravan1);
+            caravans.Add(caravan2);
+            caravans.Add(caravan3);
+
             //2 satupka
             Console.WriteLine("Първа каравана:");
             caravan1.PrintInfo();//namirva informaciqta za caravan1
@@ -51,37 +60,71 @@
 
             //4 stupka
 
-            Console.WriteLine("Първа резервация:");
+            //Console.WriteLine("Първа резервация:");
 
-            bool reservation1 = caravan1.Reserve();
+            //bool reservation1 = caravan1.Reserve();
 
-            Console.WriteLine("Успешна резервация: " + reservation1);
+            //Console.WriteLine("Успешна резервация: " + reservation1);
 
-            caravan1.PrintInfo();
+            //caravan1.PrintInfo();
 
-            Console.WriteLine();
+            //Console.WriteLine();
 
-            Console.WriteLine("Втора резервация:");
+            //Console.WriteLine("Втора резервация:");
 
-            bool reservation2 = caravan1.Reserve();
+            //bool reservation2 = caravan1.Reserve();
 
-            Console.WriteLine("Успешна резервация: " + reservation2);
+            //Console.WriteLine("Успешна резервация: " + reservation2);
 
-            caravan1.PrintInfo();
+            //caravan1.PrintInfo();
 
-            Console.WriteLine();
+            //Console.WriteLine();
 
-            Console.WriteLine("Освобождаване на караваната:");
+            //Console.WriteLine("Освобождаване на караваната:");
 
-            caravan1.Release();
+            //caravan1.Release();
 
-            caravan1.PrintInfo();
+            //caravan1.PrintInfo();
 
-            Console.WriteLine();
+            //Console.WriteLine();
 
-            Console.WriteLine("Втора каравана:");
-            caravan2.PrintInfo();
+            //Console.WriteLine("Втора каравана:");
+            //caravan2.PrintInfo();
 
+            Console.WriteLine("Въведи Id на каравана:");
+            int id = 1;
+
+            Caravan? found = FindById(caravans, id);
+
+            if (found == null)
+            {
+                Console.WriteLine("Няма каравана с такова Id");
+            }
+            else
+            {
+                found.PrintInfo();
+
+                bool result = found.Reserve();
+
+                Console.WriteLine("Успешна резервация: " + result);
+
+                found.PrintInfo();
+            }
+        }
+
+        //5 stupka
+        static Caravan? FindById(List<Caravan> caravans, int id)
+        //metod, koito tursq karavana po ID v spisuka s karavani
+        {
+            foreach (Caravan caravan in caravans)
+            {
+                if (caravan.Id == id)
+                {
+                    return caravan;
+                }
+            }
+
+            return null;
         }
     }
 }
