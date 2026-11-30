@@ -95,7 +95,6 @@ namespace Karavani_Pod_Naem
                 }
             }
 
-            // 9 stupka pokazva svobodnite karavani
             Console.WriteLine();
             Console.WriteLine("Свободни каравани:");
 
