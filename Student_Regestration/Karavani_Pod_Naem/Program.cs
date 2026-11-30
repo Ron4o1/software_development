@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 namespace Karavani_Pod_Naem
 {
     internal class Program
@@ -74,22 +75,32 @@ namespace Karavani_Pod_Naem
                         {
                             Console.WriteLine("Караваната е подходяща!");
 
-                            //8 stupka
+                            // Първа резервация
                             bool reserved = found.Reserve();
-                            //rezervira 
 
-                            if (reserved)
+                            Console.WriteLine("Първа резервация: " + reserved);
+
+                            // Показваме състоянието след резервацията
+                            found.PrintInfo();
+
+                            // Проверяваме дали caravan1 е същият обект
+                            if (ReferenceEquals(found, caravan1))
                             {
-                                Console.WriteLine("Караваната е резервирана успешно!");
+                                Console.WriteLine("Състояние на caravan1:");
+                                caravan1.PrintInfo();
                             }
-                            else
-                            {
-                                Console.WriteLine("Караваната вече е резервирана!");
-                            }
+
+                            // Втора резервация
+                            bool secondReserve = found.Reserve();
+
+                            Console.WriteLine("Втора резервация: " + secondReserve);
+
+                            // Проверяваме дали състоянието се е променило
+                            found.PrintInfo();
                         }
                         else
                         {
-                            Console.WriteLine("Караваната не е подходяща!");
+                            Console.WriteLine("Караваната не е подходяща за този брой гости.");
                         }
                     }
                 }
@@ -99,7 +110,7 @@ namespace Karavani_Pod_Naem
             Console.WriteLine("Свободни каравани:");
 
             List<Caravan> availableCaravans =
-                GetAvailableCaravans(caravans);
+            GetAvailableCaravans(caravans);
 
             if (availableCaravans.Count == 0)
             {
@@ -113,31 +124,8 @@ namespace Karavani_Pod_Naem
                     Console.WriteLine();
                 }
             }
-
-            //dopulnitelna zadach
-            Console.WriteLine();
-            Console.WriteLine("Проверка на диапазона за гости:");
-
-            // Извикваме статичния метод чрез класа
-            bool validRange = Caravan.IsValidGuestsRange(3, 6);
-
-            Console.WriteLine("Валиден диапазон: " + validRange);
-
-            // Извикваме инстанционния метод чрез конкретен обект
-            bool changedRange = caravan1.ChangeGuestsRange(3, 6);
-
-            if (changedRange)
-            {
-                Console.WriteLine("Диапазонът е променен успешно!");
-            }
-            else
-            {
-                Console.WriteLine("Невалиден диапазон!");
-            }
-
-            Console.WriteLine("Нова информация за каравана 1:");
-            caravan1.PrintInfo();
         }
+
         //5 stupka
         static Caravan? FindById(List<Caravan> caravans, int id)
         //metod, koito tursq karavana po ID v spisuka s karavani
@@ -169,6 +157,5 @@ namespace Karavani_Pod_Naem
 
             return availableCaravans;
         }
-
     }
 }
