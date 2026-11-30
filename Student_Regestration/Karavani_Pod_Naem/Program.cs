@@ -17,6 +17,24 @@ namespace Karavani_Pod_Naem
             caravans.Add(caravan2);
             caravans.Add(caravan3);
 
+            //7 stupka
+            List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
+
+            if (availableCaravans.Count == 0)
+            {
+                Console.WriteLine("Няма свободни каравани.");
+            }
+            else
+            {
+                Console.WriteLine("Свободни каравани:");
+
+                foreach (Caravan caravan in availableCaravans)
+                {
+                    caravan.PrintInfo();
+                    Console.WriteLine();
+                }
+            }
+
             //2 satupka
             Console.WriteLine("Първа каравана:");
             caravan1.PrintInfo();//namirva informaciqta za caravan1
@@ -158,6 +176,23 @@ namespace Karavani_Pod_Naem
             }
 
             return null;
+        }
+
+        //7 stupka
+        static List<Caravan> GetAvailableCaravans(List<Caravan> caravans)
+        //vrushta soisuka kato e svoboden
+        {
+            List<Caravan> availableCaravans = new List<Caravan>();
+
+            foreach (Caravan caravan in caravans)
+            {
+                if (caravan.IsAvailable == true)
+                {
+                    availableCaravans.Add(caravan);
+                }
+            }
+
+            return availableCaravans;
         }
     }
 }
