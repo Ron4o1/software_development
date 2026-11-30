@@ -114,6 +114,29 @@ namespace Karavani_Pod_Naem
                 }
             }
 
+            //dopulnitelna zadach
+            Console.WriteLine();
+            Console.WriteLine("Проверка на диапазона за гости:");
+
+            // Извикваме статичния метод чрез класа
+            bool validRange = Caravan.IsValidGuestsRange(3, 6);
+
+            Console.WriteLine("Валиден диапазон: " + validRange);
+
+            // Извикваме инстанционния метод чрез конкретен обект
+            bool changedRange = caravan1.ChangeGuestsRange(3, 6);
+
+            if (changedRange)
+            {
+                Console.WriteLine("Диапазонът е променен успешно!");
+            }
+            else
+            {
+                Console.WriteLine("Невалиден диапазон!");
+            }
+
+            Console.WriteLine("Нова информация за каравана 1:");
+            caravan1.PrintInfo();
         }
         //5 stupka
         static Caravan? FindById(List<Caravan> caravans, int id)
@@ -146,5 +169,6 @@ namespace Karavani_Pod_Naem
 
             return availableCaravans;
         }
+
     }
 }
