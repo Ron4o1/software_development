@@ -24,5 +24,16 @@ namespace Karavani_Pod_Naem
             MaxGuests = maxGuests;
             IsAvailable = isAvailable;
         }
+
+        //2 stupka
+        public void PrintInfo()
+        //printirva informaciqta za karavanite
+        {
+            Console.WriteLine("Id: " + Id);
+            Console.WriteLine("Model: " + Model);
+            Console.WriteLine("MinGuests: " + MinGuests);
+            Console.WriteLine("MaxGuests: " + MaxGuests);
+            Console.WriteLine("IsAvailable: " + IsAvailable);
+        }
     }
 }
