@@ -91,24 +91,57 @@ namespace Karavani_Pod_Naem
             //Console.WriteLine("Втора каравана:");
             //caravan2.PrintInfo();
 
+            //5 stupka
+            //Console.WriteLine("Въведи Id на каравана:");
+            //int id = 1;
+
+            //6 stupka
             Console.WriteLine("Въведи Id на каравана:");
-            int id = 1;
 
-            Caravan? found = FindById(caravans, id);
-
-            if (found == null)
+            if (!int.TryParse(Console.ReadLine(), out int id))
             {
-                Console.WriteLine("Няма каравана с такова Id");
+                Console.WriteLine("Невалиден формат");
+            }
+            else if (id <= 0)
+            {
+                Console.WriteLine("Id трябва да е положително");
             }
             else
             {
-                found.PrintInfo();
+                Caravan? found = FindById(caravans, id);
 
-                bool result = found.Reserve();
+                if (found == null)
+                {
+                    Console.WriteLine("Няма каравана с такова Id");
+                }
+                else
+                {
+                    found.PrintInfo();
 
-                Console.WriteLine("Успешна резервация: " + result);
+                    Console.WriteLine("Въведи брой гости:");
 
-                found.PrintInfo();
+                    if (!int.TryParse(Console.ReadLine(), out int guests))
+                    {
+                        Console.WriteLine("Невалиден формат");
+                    }
+                    else if (guests <= 0)
+                    {
+                        Console.WriteLine("Броят гости трябва да е положителен");
+                    }
+                    else
+                    {
+                        bool suitable = found.CanAccommodate(guests);
+
+                        if (suitable)
+                        {
+                            Console.WriteLine("Караваната е подходяща!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Караваната не е подходяща!");
+                        }
+                    }
+                }
             }
         }
 
