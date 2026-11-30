@@ -35,5 +35,19 @@ namespace Karavani_Pod_Naem
             Console.WriteLine("MaxGuests: " + MaxGuests);
             Console.WriteLine("IsAvailable: " + IsAvailable);
         }
+
+        //3 stupka
+        public bool CanAccommodate(int guests)
+        //metoda proverqva dali broq gosti e po-golqm, raven ili po maluk na min/max
+        {     
+            if (guests >= MinGuests && guests <= MaxGuests)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }
