@@ -14,86 +14,111 @@ namespace Karavani_Pod_Naem
             List<Caravan> caravans = new List<Caravan> { caravan1, caravan2, caravan3 };
 
             // 1 - pokazvane na vsichki karavani
-            Console.WriteLine("--- Всички каравани ---");
+            Console.WriteLine("--- Vsichki karavani ---");
             foreach (var c in caravans)
             {
                 c.PrintInfo();
                 Console.WriteLine();
             }
 
-            // 2 - proverkata za vuvedenoto id
-            Console.WriteLine("\nВъведи Id на каравана:");
-            string idInput = Console.ReadLine();
+            Caravan? found = null;
 
-            if (!int.TryParse(idInput, out int searchId))
+            // 2 - proverkata za vuvedenoto id
+            while (true)
             {
-                Console.WriteLine("Невалиден формат");
-            }
-            else if (searchId <= 0)
-            {
-                Console.WriteLine("Id трябва да е положително");
-            }
-            else
-            {
-                Caravan? found = FindById(caravans, searchId);
+                Console.WriteLine("Vuvedi Id na karavana (ili vuvedi 0 za izhod):");
+                string idInput = Console.ReadLine();
+
+                if (!int.TryParse(idInput, out int searchId))
+                {
+                    Console.WriteLine("Nevaliden format. Opitay otnovo.\n");
+                    continue; // Vryshta na nachaloto na cykula
+                }
+
+                if (searchId == 0)
+                {
+                    break; // Izhod ot programata, ako potrebitelyat iska
+                }
+
+                if (searchId < 0)
+                {
+                    Console.WriteLine("Id trqbva da e polojitelno chislo. Opitay otnovo.\n");
+                    continue;
+                }
+
+                found = FindById(caravans, searchId);
 
                 if (found == null)
                 {
-                    Console.WriteLine("Няма каравана с такова Id");
+                    Console.WriteLine("Nyama karavana s takova Id. Opitay otnovo.\n");
+                    continue;
                 }
                 else
                 {
-                    Console.WriteLine("Намерена каравана:");
-                    found.PrintInfo();
+                    // Namirame q - izlizame ot cykula za tursene
+                    break;
+                }
+            }
 
-                    // 3 - proverka za broq gosti i rezervaciq
-                    Console.WriteLine("\nВъведи брой гости:");
+            // Ako sme namerili karavana (a ne sme izlezli s 0)
+            if (found != null)
+            {
+                Console.WriteLine("\nNamerena karavana:");
+                found.PrintInfo();
+                Console.WriteLine();
+
+                // Cykul za povtorenie na gostite, ako sa vavedeni greshno
+                while (true)
+                {
+                    Console.WriteLine("Vuvedi broi gosti:");
                     string guestsInput = Console.ReadLine();
 
                     if (!int.TryParse(guestsInput, out int guests))
                     {
-                        Console.WriteLine("Невалиден формат");
+                        Console.WriteLine("Nevaliden format. Opitay otnovo.\n");
+                        continue;
                     }
-                    else if (guests <= 0)
-                    {
-                        Console.WriteLine("Броят гости трябва да е положително число");
-                    }
-                    else
-                    {
-                        bool canAccommodate = found.CanAccommodate(guests);
-                        //proverqva dori karavanata e validna za broq gosti i ako e, pravi rezervaciq
 
-                        if (canAccommodate)
+                    if (guests <= 0)
+                    {
+                        Console.WriteLine("Broqt gosti trqbva da e polojitelno chislo. Opitay otnovo.\n");
+                        continue;
+                    }
+
+                    // Proverka dali karavanata e podhodjashta
+                    bool canAccommodate = found.CanAccommodate(guests);
+
+                    if (canAccommodate)
+                    {
+                        Console.WriteLine("Karavanata e podhodjashta za tozi broi gosti.");
+
+                        bool isReserved = found.Reserve();
+                        if (isReserved)
                         {
-                            Console.WriteLine("Караваната е подходяща за този брой гости.");
-
-                            // 4 - rezervaciqta
-                            bool isReserved = found.Reserve();
-                            if (isReserved)
-                            {
-                                Console.WriteLine("Резервацията е успешна!");
-                            }
-                            else
-                            {
-                                Console.WriteLine("Караваната вече е резервирана.");
-                            }
+                            Console.WriteLine("Rezervaciyata e uspeshna!");
                         }
                         else
                         {
-                            Console.WriteLine("Караваната НЕ е подходяща за този брой гости.");
+                            Console.WriteLine("Karavanata veche e rezervirana.");
                         }
                     }
+                    else
+                    {
+                        Console.WriteLine("Karavanata NE e podhodjashta za tozi broi gosti.");
+                    }
+
+                    break; // Izliza ot cykula sled uspeshna proverka na gostite
                 }
             }
 
             // 5 stupka
             // izvajda samo praznite karavani
-            Console.WriteLine("\n--- Свободни каравани ---");
+            Console.WriteLine("\n--- Svobodni kaравани ---");
             List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
 
             if (availableCaravans.Count == 0)
             {
-                Console.WriteLine("Няма свободни каравани.");
+                Console.WriteLine("Nqma svobodni kaравани.");
             }
             else
             {
