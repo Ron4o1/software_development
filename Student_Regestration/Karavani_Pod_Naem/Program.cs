@@ -21,6 +21,21 @@ namespace Karavani_Pod_Naem
                 Console.WriteLine();
             }
 
+            //---------dopulnitelnata zadacha-----------------------
+            Console.WriteLine("--- Test na dopulnitelnata zadacha (ChangeGuestsRange) ---");
+            Console.WriteLine("Predi promqnata:");
+            caravan1.PrintInfo();
+            Console.WriteLine();
+            
+            // Izvikvane na instancionniya metod za promqna na diapazona
+            bool isChanged = caravan1.ChangeGuestsRange(3, 6);
+            Console.WriteLine($"Uspeshna li e promqnata na diapazona? {isChanged}");
+
+            Console.WriteLine("Sled promqnata:");
+            caravan1.PrintInfo();
+            Console.WriteLine();
+            //------------------------------------------------------
+
             Caravan? found = null;
 
             // 2 - proverkata za vuvedenoto id
@@ -125,6 +140,7 @@ namespace Karavani_Pod_Naem
                 foreach (var c in availableCaravans)
                 {
                     c.PrintInfo();
+                    Console.WriteLine();
                 }
             }
         }

@@ -62,5 +62,22 @@ namespace Karavani_Pod_Naem
         {
             IsAvailable = true;
         }
+
+        //-----------------dopulnitelna zadacha------------------
+        public static bool IsValidGuestsRange(int min, int max)
+        {
+            return min > 0 && max >= min;
+        }
+
+        public bool ChangeGuestsRange(int newMin, int newMax)
+        {
+            if (IsValidGuestsRange(newMin, newMax))
+            {
+                MinGuests = newMin;
+                MaxGuests = newMax;
+                return true;
+            }
+            return false;
+        }
     }
 }
