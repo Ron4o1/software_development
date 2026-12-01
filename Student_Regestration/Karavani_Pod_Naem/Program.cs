@@ -4,47 +4,38 @@ namespace Karavani_Pod_Naem
 {
     internal class Program
     {
-        // 1 stupka 3-te obekta
         static void Main(string[] args)
         {
+            //1 - suzdavane na obekti ot tip Caravan
             Caravan caravan1 = new Caravan(1, "Family", 2, 5, true);
             Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true);
-            Caravan caravan3 = new Caravan(3, "Adventure", 2, 6, true);
+            Caravan caravan3 = new Caravan(3, "Adventure", 3, 6, true);
 
-            // 2 stupka
-            List<Caravan> caravans = new List<Caravan>();
-            //suzdava spisuk s karavanite
+            List<Caravan> caravans = new List<Caravan> { caravan1, caravan2, caravan3 };
 
-            caravans.Add(caravan1);
-            caravans.Add(caravan2);
-            caravans.Add(caravan3);
-
-            // 3 stupka
-            Console.WriteLine("Всички каравани:");
-            //pokazva informaciqta za vsichkite karavani
-
-            foreach (Caravan caravan in caravans)
+            // 1 - pokazvane na vsichki karavani
+            Console.WriteLine("--- Всички каравани ---");
+            foreach (var c in caravans)
             {
-                caravan.PrintInfo();
+                c.PrintInfo();
                 Console.WriteLine();
             }
 
-            // 4 stupka`razboti s vuvejdaneto na ID-tata
-            Console.WriteLine("Въведи Id на каравана:");
+            // 2 - proverkata za vuvedenoto id
+            Console.WriteLine("\nВъведи Id на каравана:");
+            string idInput = Console.ReadLine();
 
-            if (!int.TryParse(Console.ReadLine(), out int id))
+            if (!int.TryParse(idInput, out int searchId))
             {
                 Console.WriteLine("Невалиден формат");
             }
-            else if (id <= 0)
+            else if (searchId <= 0)
             {
                 Console.WriteLine("Id трябва да е положително");
             }
             else
             {
-                // 5 stupka
-                Caravan? found = FindById(caravans, id);
-                //tursi karavanite po ID
+                Caravan? found = FindById(caravans, searchId);
 
                 if (found == null)
                 {
@@ -52,65 +43,53 @@ namespace Karavani_Pod_Naem
                 }
                 else
                 {
+                    Console.WriteLine("Намерена каравана:");
                     found.PrintInfo();
 
-                    // 6 stupka
-                    Console.WriteLine("Въведи брой гости:");
+                    // 3 - proverka za broq gosti i rezervaciq
+                    Console.WriteLine("\nВъведи брой гости:");
+                    string guestsInput = Console.ReadLine();
 
-                    if (!int.TryParse(Console.ReadLine(), out int guests))
+                    if (!int.TryParse(guestsInput, out int guests))
                     {
                         Console.WriteLine("Невалиден формат");
                     }
                     else if (guests <= 0)
                     {
-                        Console.WriteLine("Броят гости трябва да е положителен");
+                        Console.WriteLine("Броят гости трябва да е положително число");
                     }
                     else
                     {
-                        // 7 stupka
-                        bool suitable = found.CanAccommodate(guests);
-                        //proverqva dori karavanata e svobodna
+                        bool canAccommodate = found.CanAccommodate(guests);
+                        //proverqva dori karavanata e validna za broq gosti i ako e, pravi rezervaciq
 
-                        if (suitable)
+                        if (canAccommodate)
                         {
-                            Console.WriteLine("Караваната е подходяща!");
+                            Console.WriteLine("Караваната е подходяща за този брой гости.");
 
-                            // Първа резервация
-                            bool reserved = found.Reserve();
-
-                            Console.WriteLine("Първа резервация: " + reserved);
-
-                            // Показваме състоянието след резервацията
-                            found.PrintInfo();
-
-                            // Проверяваме дали caravan1 е същият обект
-                            if (ReferenceEquals(found, caravan1))
+                            // 4 - rezervaciqta
+                            bool isReserved = found.Reserve();
+                            if (isReserved)
                             {
-                                Console.WriteLine("Състояние на caravan1:");
-                                caravan1.PrintInfo();
+                                Console.WriteLine("Резервацията е успешна!");
                             }
-
-                            // Втора резервация
-                            bool secondReserve = found.Reserve();
-
-                            Console.WriteLine("Втора резервация: " + secondReserve);
-
-                            // Проверяваме дали състоянието се е променило
-                            found.PrintInfo();
+                            else
+                            {
+                                Console.WriteLine("Караваната вече е резервирана.");
+                            }
                         }
                         else
                         {
-                            Console.WriteLine("Караваната не е подходяща за този брой гости.");
+                            Console.WriteLine("Караваната НЕ е подходяща за този брой гости.");
                         }
                     }
                 }
             }
 
-            Console.WriteLine();
-            Console.WriteLine("Свободни каравани:");
-
-            List<Caravan> availableCaravans =
-            GetAvailableCaravans(caravans);
+            // 5 stupka
+            // izvajda samo praznite karavani
+            Console.WriteLine("\n--- Свободни каравани ---");
+            List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
 
             if (availableCaravans.Count == 0)
             {
@@ -118,44 +97,39 @@ namespace Karavani_Pod_Naem
             }
             else
             {
-                foreach (Caravan caravan in availableCaravans)
+                foreach (var c in availableCaravans)
                 {
-                    caravan.PrintInfo();
-                    Console.WriteLine();
+                    c.PrintInfo();
                 }
             }
         }
 
         //5 stupka
         static Caravan? FindById(List<Caravan> caravans, int id)
-        //metod, koito tursq karavana po ID v spisuka s karavani
         {
-            foreach (Caravan caravan in caravans)
+            foreach (var caravan in caravans)
             {
                 if (caravan.Id == id)
                 {
                     return caravan;
                 }
-            }
-
+            } 
             return null;
         }
 
-        //7 stupka
+        // 7 stupka
+        //filtrirane bez da promqna obekta
         static List<Caravan> GetAvailableCaravans(List<Caravan> caravans)
-        //vrushta soisuka kato e svoboden
         {
-            List<Caravan> availableCaravans = new List<Caravan>();
-
-            foreach (Caravan caravan in caravans)
+            List<Caravan> available = new List<Caravan>();
+            foreach (var caravan in caravans)
             {
-                if (caravan.IsAvailable == true)
+                if (caravan.IsAvailable)
                 {
-                    availableCaravans.Add(caravan);
+                    available.Add(caravan);
                 }
             }
-
-            return availableCaravans;
+            return available;
         }
     }
 }
