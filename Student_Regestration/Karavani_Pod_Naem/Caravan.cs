@@ -40,14 +40,7 @@ namespace Karavani_Pod_Naem
         public bool CanAccommodate(int guests)
         //metoda proverqva dali broq gosti e po-golqm, raven ili po maluk na min/max
         {     
-            if (guests >= MinGuests && guests <= MaxGuests)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return guests >= MinGuests && guests <= MaxGuests;
         }
 
         //4 stupka
@@ -55,15 +48,12 @@ namespace Karavani_Pod_Naem
         //proverka dali karavanata e svobodna
         //i ako e, rezervira se i se promenq stoinostta na IsAvailable na false
         {
-            if (IsAvailable == true)
+            if (IsAvailable)
             {
                 IsAvailable = false;
                 return true;
             }
-            else
-            {
-                return false;
-            }
+            return false;
         }
 
         public void Release()
