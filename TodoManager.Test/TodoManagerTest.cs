@@ -33,18 +33,27 @@ namespace TodoManager.Test
 
             });
 
-
             //Act
             TodoItem? todo = JsonSerializer.Deserialize<TodoItem>(json);
-
 
             //Assert
             Assert.That(todo, Is.Not.Null);
             Assert.That(todo!.IsCompleted, Is.EqualTo(expectedStatus));
             Assert.That(todo.DueDate, Is.EqualTo(dueDate));
+        }
 
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase(" A ")]
+        [TestCase("Ab")]
+        public void Tittle_WhenInvalid_ThrowArgumentExeption(string title)
+        {
+            //Arrange
+            TodoItem todo = new TodoItem(1, "Учебна задача", "", DateTime.Today);
 
+            //Act and Assert
 
+            Assert.Throws<ArgumentException>(() => todo.Title = title);
         }
     }
 }

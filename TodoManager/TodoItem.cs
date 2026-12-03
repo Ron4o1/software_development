@@ -25,8 +25,8 @@ namespace TodoManager
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Заглавието е задължително");
+                if (string.IsNullOrWhiteSpace(value) || value.Trim().Length < 3)
+                    throw new ArgumentException("Заглавието е задължително и трябва да е повече от 3 символа.");
 
                 title = value;
             }
