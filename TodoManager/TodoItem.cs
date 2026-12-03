@@ -8,15 +8,14 @@ using System.Text.Json.Serialization;
 
 namespace TodoManager
 {
-    internal class TodoItem
+    public class TodoItem
     {
         private string title;
         private DateTime dueDate;
         private bool isCompleted;
-        private int nextId;
-        private DataSetDateTime dueDate1;
+        //private int nextId;
+        //private DataSetDateTime dueDate1;
 
-        [JsonInclude]
         public int Id { get; private set; }
         public string Title
         {
@@ -41,9 +40,6 @@ namespace TodoManager
             }
             set
             {
-                if (value < DateTime.Today)
-                    throw new ArgumentException("Крайната дата не трябва да е в миналото");
-
                 dueDate = value;
             }
         }
@@ -60,26 +56,40 @@ namespace TodoManager
             }
         }
 
-        public TodoItem() { }
+        public string Status
+        {
+            get
+            {
+                if (IsCompleted) return "Завършена";
+                else if (DueDate.Date < DateTime.Today) return "Пресрочена";
+                else return "Незавършена";
+            }
+        }
+
+        [JsonConstructor]
+        public TodoItem(int id, string title, string description, DateTime dueDate, bool isCompleted)
+        {
+            if(id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+            Id = id;
+            Title = title;
+            Description = description;
+            DueDate = dueDate;
+            IsCompleted = isCompleted;
+        }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
+            if (dueDate.Date < DateTime.Today)
+                throw new ArgumentException("Крайната дата не трябва да е в миналото");
 
             Id = id;
             Title = title;
             Description = description;
             DueDate = dueDate;
             IsCompleted = false;
-
-        }
-
-        public TodoItem(int nextId, string title, string description, DataSetDateTime dueDate1)
-        {
-            this.nextId = nextId;
-            this.title = title;
-            Description = description;
-            this.dueDate1 = dueDate1;
         }
 
         public void Completed()
@@ -93,9 +103,9 @@ namespace TodoManager
 
         public override string ToString()
         {
-            var status = IsCompleted ? "Завършена" : "Незавършена";
+            //var status = IsCompleted ? "Завършена" : "Незавършена";
 
-            return $"{Id}. {Title} | {Description} | {DueDate:d} | {status}";
+            return $"{Id}. {Title} | {Description} | {DueDate:d} | {Status}";
         }
     }
 }

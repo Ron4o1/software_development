@@ -32,10 +32,8 @@ namespace TodoManager
                 {
                     return todoItem;
                 }
-
             }
             return null;
-
         }
 
         public void Add(string title, string description, DateTime dueDate)
