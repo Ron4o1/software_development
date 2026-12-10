@@ -8,7 +8,7 @@ using System.Text.Json;
 
 namespace TodoManager
 {
-    internal class TodoService
+    public class TodoService
     {
         //private readonly static List<TodoItem> todos = new List<TodoItem>();
         //private static int nextId = 1;

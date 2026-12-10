@@ -7,6 +7,15 @@ namespace TodoManager.Test
     [TestFixture]
     internal class TodoManagerTest
     {
+        private TodoItem todos;
+
+        [SetUp]
+        public void SetUp()
+        {
+            todos = new TodoItem(1,
+                "Учебна задача", "",
+                DateTime.Today);
+        }
 
         [TestCase(-1, true, true)]
         [TestCase(-1, false, false)]
@@ -14,6 +23,7 @@ namespace TodoManager.Test
         [TestCase(1, true, true)]
         [TestCase(0, false, false)]
         [TestCase(0, true, true)]
+
         public void Deserialize_WithDifferentDueDates_PreservesCompletionStatus(
             int dayFromToday,
             bool savedStatus,
@@ -46,6 +56,7 @@ namespace TodoManager.Test
         [TestCase(" ")]
         [TestCase(" A ")]
         [TestCase("Ab")]
+
         public void Tittle_WhenInvalid_ThrowArgumentExeption(string title)
         {
             //Arrange
@@ -54,6 +65,42 @@ namespace TodoManager.Test
             //Act and Assert
 
             Assert.Throws<ArgumentException>(() => todo.Title = title);
+        }
+
+        [TestCase(-1)]
+        [TestCase(0)]
+        [TestCase(-10)]
+        public void Id_WhenInvalid_ThrowArgumentOutOfRangeException(int id)
+        {
+            //Act and Assert
+            Assert.Throws<ArgumentOutOfRangeException>(
+                () =>
+            {
+                new TodoItem(id, "Учебна задача", "", DateTime.Today);
+            }
+            );
+        }
+
+        [Test]
+        public void Completed_WhenActive_MarksAsCompleted()
+        {
+            //Arrange
+
+            //Act
+            todos.Completed();
+
+            //Assert
+            Assert.That(todos.IsCompleted, Is.True);
+        }
+
+        [Test]
+        public void Completed_WhenAlreadyCompleted_ThrowsExceptions()
+        {
+            //Arrange todo from SetUp
+            todos.Completed();
+
+            //Act and Assert
+            Assert.Throws<InvalidOperationException>(()=>todos.Completed());
         }
     }
 }

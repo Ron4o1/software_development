@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace TodoManager
 {
-    internal class FileStorage
+    public class FileStorage
     {
         private readonly string path;
 
